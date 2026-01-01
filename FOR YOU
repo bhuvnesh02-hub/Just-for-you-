@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ✨</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1f4037, #99f2c8);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+    .box {
+      background: rgba(0,0,0,0.35);
+      padding: 45px;
+      border-radius: 20px;
+      max-width: 320px;
+      animation: fadeIn 1.2s ease;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 28px;
+      font-size: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: white;
+      color: #1f4037;
+      font-weight: 600;
+    }
+    #line {
+      font-size: 20px;
+      min-height: 28px;
+    }
+    #msg {
+      margin-top: 18px;
+      font-size: 17px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    #owner {
+      margin-top: 25px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div id="line"></div>
+    <button onclick="reveal()">Tap once</button>
+    <div id="msg">Some people make days better just by existing 🙂</div>
+    <div id="owner">— Made by Bhanu</div>
+  </div>
+
+  <script>
+    const text = "Hey… I made this while learning something new ✨";
+    let i = 0;
+
+    function typeText() {
+      if (i < text.length) {
+        document.getElementById("line").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 50);
+      }
+    }
+
+    typeText();
+
+    function reveal() {
+      document.getElementById("msg").style.opacity = 1;
+      document.getElementById("owner").style.opacity = 1;
+    }
+  </script>
+
+</body>
+</html>
